@@ -1,6 +1,12 @@
 #!/bin/sh
-
-set -e
-
+set -eu
+cd "$(dirname "$0")/.."
+npm run assets
 bundle exec jekyll build --baseurl "."
-htmlproofer _site/index.html --empty-alt-ignore
+test ! -e _site/node_modules
+test ! -e _site/script
+for path in reveal.js reset.css reveal.css theme/moon.css plugin/markdown.js plugin/highlight.js plugin/highlight/monokai.css plugin/notes.js; do
+  test -s "_site/assets/reveal/$path"
+  grep -Fq "assets/reveal/$path" _site/index.html
+done
+bundle exec htmlproofer ./_site --disable-external
