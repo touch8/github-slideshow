@@ -25,6 +25,7 @@ if [ -f "Gemfile" ]; then
   bundle install --no-cache --quiet --without production
 fi
 
-git submodule update --init
+npm ci --ignore-scripts
+npm run assets
 
 echo "==> App is now ready to go!"

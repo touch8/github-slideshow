@@ -18,6 +18,7 @@ fi
 # Generate the Jekyll site with an alterate baseurl for the intenral-only
 # staging site, but don't start a local server.
 printf "\n${grn}# Building site...\n--------------------------------------------------${end}\n"
+npm run assets || exit 1
 DISABLE_WHITELIST=1 bundle exec jekyll build --baseurl "/${account}/${repo}"
 
 # Create a temp Git repo to push from

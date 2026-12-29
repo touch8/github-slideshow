@@ -101,16 +101,5 @@ reveal:
   minScale: 0.2
   maxScale: 1.5
 
-exclude: [
-  "Gemfile",
-  "Gemfile.lock",
-  "vendor",
-  "reveal.js/test",
-  "reveal.js/index.html",
-  "reveal.js/README.md",
-  "reveal.js/bower.json",
-  "reveal.js/Gruntfile.js",
-  "reveal.js/CONTRIBUTING.md",
-  "reveal.js/LICENSE",
-  "reveal.js/package.json"
-]
+slide_styles: [reset.css, reveal.css, theme/moon.css, plugin/highlight/monokai.css]
+exclude: [Gemfile, Gemfile.lock, vendor, node_modules, script, package.json, package-lock.json, SECURITY.md, README.md, LICENSE]

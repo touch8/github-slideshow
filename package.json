@@ -1,0 +1,6 @@
+{
+  "name": "github-slideshow",
+  "private": true,
+  "scripts": { "assets": "node script/assets.mjs" },
+  "dependencies": { "reveal.js": "6.0.2" }
+}
